@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mahir & Thanaa</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         WEDDING SONG
+    ========================== -->
+<button
+    id="musicToggle"
+    class="music-toggle"
+    type="button"
+    onclick="toggleMusic()"
+    aria-label="Toggle music"
+>
+    <span>♫</span>
+</button>
+    <audio
+        id="weddingSong"
+        loop
+    >
+
+        <source
+            src="song.mp4"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <!-- =========================
+         FIRST SCREEN
+    ========================== -->
+
+    <section
+        class="welcome"
+        id="welcome"
+    >
+
+
+        <!-- PHOTO -->
+
+        <div class="portrait-frame">
+
+            <img
+                src="couple.jpg"
+                alt="Mahir & Thanaa"
+                class="couple-photo"
+            >
+
+            <div class="photo-fade"></div>
+
+        </div>
+
+
+
+        <!-- WELCOME CONTENT -->
+
+        <div class="welcome-content">
+
+            <p class="small-title">
+                WITH LOVE
+            </p>
+
+
+            <h1>
+                M & TH
+            </h1>
+
+
+            <div class="heart">
+                ♡
+            </div>
+
+
+            <p class="event">
+                WELCOME TO OUR ENGAGEMENT
+            </p>
+
+
+            <button
+                type="button"
+                onclick="openInvitation()"
+            >
+
+                OPEN INVITATION
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         MAIN INVITATION
+    ========================== -->
+
+    <main id="mainInvitation">
+
+
+
+        <!-- =========================
+             PAGE 2 — INVITATION
+        ========================== -->
+
+      <section class="invitation page">
+
+    <div class="second-page-photo">
+
+        <img
+            src="couple2.jpg"
+            alt="Mahir & Thanaa"
+        >
+
+    </div>
+
+
+    <div class="page-content">
+
+        <p class="small-title">
+            A NEW CHAPTER BEGINS
+        </p>
+
+        <h2>
+            Mahir & Thanaa
+        </h2>
+
+        <div class="decorative-heart">
+            ♡
+        </div>
+
+        <p class="message">
+            Together with their families,
+            we invite you to celebrate
+            the beginning of their new chapter.
+        </p>
+
+        <div class="divider">
+            ✦
+        </div>
+
+        <!-- باقي الصفحة زي ما هو -->
+
+
+
+                <!-- COUNTDOWN -->
+
+                <div class="countdown-section">
+
+
+                    <p class="countdown-title">
+                        SAVE THE DATE
+                    </p>
+
+
+
+                    <div class="event-date">
+
+
+                        <span>
+                            10
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                SEPTEMBER
+                            </strong>
+
+                            <small>
+                                2026
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="countdown">
+
+
+                        <div class="time">
+
+                            <span id="days">
+                                00
+                            </span>
+
+                            <small>
+                                DAYS
+                            </small>
+
+                        </div>
+
+
+                        <div class="line"></div>
+
+
+                        <div class="time">
+
+                            <span id="hours">
+                                00
+                            </span>
+
+                            <small>
+                                HOURS
+                            </small>
+
+                        </div>
+
+
+                        <div class="line"></div>
+
+
+                        <div class="time">
+
+                            <span id="minutes">
+                                00
+                            </span>
+
+                            <small>
+                                MINUTES
+                            </small>
+
+                        </div>
+
+
+                        <div class="line"></div>
+
+
+                        <div class="time">
+
+                            <span id="seconds">
+                                00
+                            </span>
+
+                            <small>
+                                SECONDS
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             PAGE 3 — GUEST MESSAGE
+        ========================== -->
+
+        <section
+            class="rsvp-section page"
+            id="rsvp"
+        >
+
+
+            <div
+                class="page-content guest-message-page"
+            >
+
+
+                <p class="small-title">
+                    A LITTLE NOTE FROM US
+                </p>
+
+
+                <h2 class="message-title">
+                    Leave a Little Love
+                </h2>
+
+                <div class="message-heart">
+                    ♡
+                </div>
+
+
+                <p class="rsvp-message">
+
+                    Your beautiful words would mean
+                    so much to us.
+
+                    Leave us a little message to remember
+                    this special moment ♡
+
+                </p>
+
+                <!-- MESSAGE FORM -->
+
+                <div
+                    class="message-form"
+                    id="messageForm"
+                >
+            
+
+
+                    <label for="guestName">
+                        YOUR NAME
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="guestName"
+                        placeholder="Your name"
+                        autocomplete="name"
+                    >
+
+
+
+                    <label for="guestMessage">
+                        LEAVE A LITTLE LOVE FOR US
+                    </label>
+
+
+                    <textarea
+                        id="guestMessage"
+                        placeholder="Write something sweet for us..."
+                        rows="5"
+                    ></textarea>
+
+
+
+                    <button
+                        type="button"
+                        class="submit-rsvp"
+                        onclick="sendGuestMessage()"
+                    >
+
+                        SEND YOUR MESSAGE ♡
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- THANK YOU -->
+
+                <div
+                    class="message-thank-you"
+                    id="messageThankYou"
+                >
+
+
+                    <div class="thank-you-heart">
+                        ♡
+                    </div>
+
+
+                    <p>
+                        Thank you for your beautiful words.
+                    </p>
+
+
+                    <span>
+                        Your message means so much to us. 🤍
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             PAGE 4 — VENUE
+        ========================== -->
+
+        <section
+            class="venue-section page"
+            id="venue"
+        >
+
+
+            <div class="page-content">
+
+
+                <p class="small-title">
+                    THE VENUE
+                </p>
+
+
+                <h2>
+                    Berlanty Hall
+                </h2>
+
+
+                <div class="venue-divider">
+                    ♡
+                </div>
+
+
+                <p class="venue-date">
+                    10 SEPTEMBER 2026
+                </p>
+
+
+                <p class="venue-location">
+                    Ras El Bar, Damietta
+                </p>
+             
+            
+
+                <a
+                    href="https://maps.app.goo.gl/Pxw4EVWCED1d63k5A"
+                    target="_blank"
+                    class="map-button"
+                >
+
+                    VIEW LOCATION
+
+                </a>
+
+<p class="final-thanks">
+    Thank you for sharing in our joy ♡
+</p>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

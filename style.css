@@ -1,0 +1,1650 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background: #f8f1eb;
+    color: #5b4636;
+
+    font-family: Georgia, serif;
+}
+
+
+/* =========================
+   FIRST SCREEN
+========================= */
+
+.welcome {
+    position: relative;
+
+    min-height: 100svh;
+    height: 100svh;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    background: #f8f1eb;
+
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+
+/* =========================
+   PHOTO FRAME
+========================= */
+
+.portrait-frame {
+    position: absolute;
+
+    width: min(430px, 82vw);
+
+    height: 65vh;
+
+    top: 6vh;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+
+/* =========================
+   PHOTO
+========================= */
+
+.couple-photo {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+}
+
+
+/* =========================
+   PHOTO FADE
+========================= */
+
+.photo-fade {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(248, 241, 235, 0) 40%,
+            rgba(248, 241, 235, 0.08) 50%,
+            rgba(248, 241, 235, 0.45) 65%,
+            rgba(248, 241, 235, 0.88) 82%,
+            #f8f1eb 100%
+        );
+}
+
+
+/* =========================
+   WELCOME CONTENT
+========================= */
+
+.welcome-content {
+    position: relative;
+
+    z-index: 3;
+
+    width: 100%;
+    max-width: 90vw;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    margin-top: 34vh;
+
+    color: #5b4636;
+}
+
+
+/* =========================
+   WELCOME TEXT
+========================= */
+
+.welcome-content .small-title {
+    font-size: clamp(9px, 1.8vw, 12px);
+
+    letter-spacing: 5px;
+
+    margin-bottom: 12px;
+}
+
+
+.welcome-content h1 {
+    font-size: clamp(34px, 7vw, 55px);
+
+    font-weight: normal;
+
+    line-height: 1.1;
+
+    margin-bottom: 5px;
+}
+
+
+.welcome-content .heart {
+    font-size: clamp(25px, 5vw, 38px);
+
+    margin: 5px 0 8px;
+
+    animation: softFloat 3s ease-in-out infinite;
+}
+
+
+.welcome-content .event {
+    font-size: clamp(9px, 2vw, 13px);
+
+    letter-spacing: 4px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   GENERAL BUTTON
+========================= */
+
+button {
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* =========================
+   FIRST PAGE BUTTON
+========================= */
+
+.welcome-content button {
+    margin-top: clamp(12px, 2.5vh, 25px);
+
+    padding:
+        clamp(10px, 1.8vh, 14px)
+        clamp(22px, 5vw, 32px);
+
+    border: 1px solid #5b4636;
+
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: #5b4636;
+
+    font-size: clamp(8px, 1.8vw, 11px);
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+    box-shadow:
+        0 5px 18px rgba(91, 70, 54, 0.18);
+}
+
+
+.welcome-content button:hover {
+    background: #5b4636;
+
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 7px 20px rgba(91, 70, 54, 0.22);
+}
+
+
+.welcome-content button:active {
+    background: #5b4636;
+
+    color: #ffffff;
+
+    transform: scale(0.97);
+
+    box-shadow:
+        0 3px 10px rgba(91, 70, 54, 0.25);
+}
+
+
+/* =========================
+   FIRST SCREEN EXIT
+========================= */
+
+.welcome.hide {
+    opacity: 0;
+
+    transform: scale(1.04);
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   MAIN INVITATION
+========================= */
+
+#mainInvitation {
+    display: none;
+}
+
+
+/* =========================
+   FULL PAGE SECTIONS
+========================= */
+
+.page {
+    min-height: 100svh;
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   PAGE CONTENT ANIMATION
+========================= */
+
+.page-content {
+    width: 100%;
+
+    max-width: 800px;
+
+    opacity: 0;
+
+    transform: translateY(70px);
+
+    transition:
+        opacity 1.4s ease,
+        transform 1.4s ease;
+}
+
+
+.page.show-page .page-content {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================
+   SMALL TITLE
+========================= */
+
+.small-title {
+    font-size: 12px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   PAGE 2
+========================= */
+
+.invitation h2 {
+    font-size: 55px;
+
+    font-weight: normal;
+
+    margin: 20px 0;
+}
+
+
+.decorative-heart {
+    font-size: 35px;
+
+    margin: 10px 0 25px;
+
+    animation: softFloat 3s ease-in-out infinite;
+}
+
+
+.message {
+    max-width: 520px;
+
+    margin: 0 auto;
+
+    line-height: 2;
+
+    font-size: 17px;
+}
+
+
+.divider {
+    font-size: 20px;
+
+    margin: 35px 0;
+}
+
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown-section {
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: 40px auto 0;
+}
+
+
+.countdown-title {
+    font-size: 11px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 30px;
+}
+
+
+.event-date {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 45px;
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 1.2s ease 0.4s,
+        transform 1.2s ease 0.4s;
+}
+
+
+.page.show-page .event-date {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+.event-date > span {
+    font-size: 70px;
+}
+
+
+.event-date div {
+    text-align: left;
+
+    border-left: 1px solid #5b4636;
+
+    padding-left: 15px;
+}
+
+
+.event-date strong {
+    display: block;
+
+    font-size: 15px;
+
+    letter-spacing: 4px;
+
+    font-weight: normal;
+}
+
+
+.event-date small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 14px;
+
+    letter-spacing: 3px;
+}
+
+
+.countdown {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    transition:
+        opacity 1.2s ease 0.8s,
+        transform 1.2s ease 0.8s;
+}
+
+
+.page.show-page .countdown {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+.time {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+.time span {
+    font-size: 38px;
+
+    font-weight: normal;
+}
+
+
+.time small {
+    margin-top: 6px;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+}
+
+
+.line {
+    width: 1px;
+
+    height: 35px;
+
+    background: rgba(91, 70, 54, 0.4);
+}
+
+
+/* =========================
+   PAGE 3 — GUEST MESSAGE
+========================= */
+
+.guest-message-page {
+    max-width: 650px;
+}
+
+
+.message-title {
+    font-size: 48px;
+
+    font-weight: normal;
+
+    font-style: italic;
+
+    margin: 15px 0 5px;
+
+    letter-spacing: 1px;
+}
+
+
+.message-heart {
+    font-size: 32px;
+
+    margin: 5px 0 15px;
+
+    animation: softFloat 3s ease-in-out infinite;
+}
+
+
+.guest-message-page .rsvp-message {
+    max-width: 500px;
+
+    margin: 0 auto 30px;
+
+    line-height: 1.9;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   MESSAGE FORM
+========================= */
+
+.message-form {
+    width: 100%;
+
+    max-width: 500px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+.message-form label {
+    display: block;
+
+    margin: 18px 0 7px;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+
+.message-form input,
+.message-form textarea {
+    width: 100%;
+
+    border: 1px solid rgba(91, 70, 54, 0.25);
+
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    color: #5b4636;
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+
+    padding: 12px 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.message-form input {
+    text-align: center;
+}
+
+
+.message-form textarea {
+    resize: none;
+
+    line-height: 1.7;
+}
+
+
+.message-form input:focus,
+.message-form textarea:focus {
+    border-color: #5b4636;
+
+    box-shadow:
+        0 4px 12px rgba(91, 70, 54, 0.08);
+}
+
+
+.message-form input::placeholder,
+.message-form textarea::placeholder {
+    color: rgba(91, 70, 54, 0.5);
+
+    font-family: Georgia, serif;
+}
+
+
+/* =========================
+   SEND MESSAGE BUTTON
+========================= */
+
+.message-form .submit-rsvp {
+    display: block;
+
+    margin: 25px auto 0;
+
+    padding: 13px 30px;
+
+    border: 1px solid #5b4636;
+
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: #5b4636;
+
+    font-family: Georgia, serif;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 5px 18px rgba(91, 70, 54, 0.16);
+}
+
+
+.message-form .submit-rsvp:hover {
+    background: #5b4636;
+
+    color: #ffffff;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 7px 20px rgba(91, 70, 54, 0.22);
+}
+
+
+.message-form .submit-rsvp:active {
+    background: #5b4636;
+
+    color: #ffffff;
+
+    transform: scale(0.97);
+}
+
+
+/* =========================
+   THANK YOU MESSAGE
+========================= */
+
+.message-thank-you {
+    display: none;
+
+    max-width: 500px;
+
+    margin: 30px auto 0;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+
+.message-thank-you.show {
+    display: block;
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+.thank-you-heart {
+    font-size: 38px;
+
+    margin-bottom: 18px;
+
+    animation: softFloat 3s ease-in-out infinite;
+}
+
+
+.message-thank-you p {
+    font-size: 23px;
+
+    font-style: italic;
+
+    line-height: 1.6;
+
+    margin-bottom: 8px;
+}
+
+
+.message-thank-you span {
+    display: block;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   PAGE 4 — VENUE
+========================= */
+
+.venue-section h2 {
+    font-size: 55px;
+
+    font-weight: normal;
+
+    margin: 20px 0 10px;
+}
+
+
+.venue-name {
+    font-size: 17px;
+
+    letter-spacing: 2px;
+}
+
+
+.venue-divider {
+    font-size: 30px;
+
+    margin: 25px 0;
+}
+
+
+.venue-date {
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+
+.venue-location {
+    font-size: 16px;
+
+    margin-bottom: 30px;
+}
+
+
+.map-button {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding: 13px 30px;
+
+    border: 1px solid #5b4636;
+
+    border-radius: 30px;
+
+    color: #5b4636;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 5px 18px rgba(91, 70, 54, 0.16);
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        transform 0.4s ease;
+}
+
+
+.map-button:hover {
+    background: #5b4636;
+
+    color: #ffffff;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   FLOATING ANIMATION
+========================= */
+
+@keyframes softFloat {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-height: 700px) {
+
+    .portrait-frame {
+        height: 53vh;
+
+        top: 4vh;
+    }
+
+
+    .welcome-content {
+        margin-top: 26vh;
+    }
+
+
+    .welcome-content h1 {
+        font-size: 34px;
+    }
+
+
+    .welcome-content .small-title {
+        margin-bottom: 5px;
+    }
+
+
+    .welcome-content .event {
+        font-size: 9px;
+    }
+
+
+    .welcome-content button {
+        margin-top: 12px;
+
+        padding: 9px 22px;
+    }
+
+
+    .page {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+
+    .message-title {
+        font-size: 38px;
+    }
+
+
+    .guest-message-page .rsvp-message {
+        font-size: 14px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .message-form label {
+        margin-top: 12px;
+    }
+
+
+    .message-form .submit-rsvp {
+        margin-top: 18px;
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL PHONES
+========================= */
+
+@media (max-height: 600px) {
+
+    .portrait-frame {
+        height: 45vh;
+
+        top: 3vh;
+    }
+
+
+    .welcome-content {
+        margin-top: 21vh;
+    }
+
+
+    .welcome-content h1 {
+        font-size: 29px;
+    }
+
+
+    .welcome-content .heart {
+        font-size: 22px;
+    }
+
+
+    .welcome-content .event {
+        font-size: 8px;
+    }
+
+
+    .welcome-content button {
+        margin-top: 8px;
+
+        padding: 8px 20px;
+    }
+
+
+    .message-title {
+        font-size: 32px;
+    }
+
+
+    .guest-message-page .rsvp-message {
+        font-size: 13px;
+
+        line-height: 1.6;
+    }
+
+
+    .message-form input,
+    .message-form textarea {
+        padding: 9px 10px;
+
+        font-size: 13px;
+    }
+
+
+    .message-form textarea {
+        height: 75px;
+    }
+
+}
+
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    .portrait-frame {
+        width: min(500px, 70vw);
+
+        height: 65vh;
+    }
+
+
+    .welcome-content {
+        margin-top: 36vh;
+    }
+
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 1025px) {
+
+    .portrait-frame {
+        width: 430px;
+
+        height: 65vh;
+    }
+
+
+    .welcome-content {
+        margin-top: 36vh;
+    }
+
+}
+/* =========================
+   PAGE 2 PHOTO
+========================= */
+
+.invitation {
+    position: relative;
+
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+
+.second-page-photo {
+    width: min(260px, 65vw);
+
+    height: 190px;
+
+    overflow: hidden;
+
+    border-radius: 130px 130px 20px 20px;
+
+    position: relative;
+
+    box-shadow:
+        0 8px 25px rgba(91, 70, 54, 0.15);
+}
+
+
+.second-page-photo img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+}
+
+
+.invitation .page-content {
+    max-width: 800px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .second-page-photo {
+        width: 220px;
+
+        height: 160px;
+    }
+
+    .invitation {
+        gap: 15px;
+    }
+
+}
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music-toggle {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    width: 42px;
+    height: 42px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid rgba(91, 70, 54, 0.5);
+
+    border-radius: 50%;
+
+    background: rgba(248, 241, 235, 0.85);
+
+    color: #5b4636;
+
+    font-size: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+
+    box-shadow:
+        0 4px 15px rgba(91, 70, 54, 0.15);
+
+    backdrop-filter: blur(5px);
+}
+
+.music-toggle:hover {
+    background: #5b4636;
+
+    color: #ffffff;
+
+    transform: scale(1.05);
+}
+/* =========================
+   MUSIC OFF
+========================= */
+
+.music-toggle.music-off {
+    opacity: 0.7;
+}
+
+
+.music-toggle.music-off::after {
+    content: "";
+
+    position: absolute;
+
+    width: 25px;
+
+    height: 1px;
+
+    background: #5b4636;
+
+    transform: rotate(-45deg);
+}
+.welcome-content h1,
+.invitation h2 {
+    text-shadow: 0 3px 6px rgba(91, 70, 54, 0.25);
+}
+.final-thanks {
+    margin-top: 35px;
+
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+
+    font-style: italic;
+
+    letter-spacing: 1px;
+
+    line-height: 1.8;
+
+    color: #5b4636;
+
+    text-shadow:
+        0 2px 5px rgba(91, 70, 54, 0.18);
+}
+/* =========================
+    SOFT PAGE PHOTOS
+ ========================= */
+
+.soft-page-photo {
+    width: min(300px, 72vw);
+    height: 210px;
+
+    margin: 20px auto 25px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    opacity: 0.68;
+
+    -webkit-mask-image:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 12%,
+            black 82%,
+            transparent 100%
+        );
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            black 12%,
+            black 82%,
+            transparent 100%
+        );
+}
+
+
+.soft-page-photo::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to right,
+            #f8f1eb 0%,
+            transparent 15%,
+            transparent 85%,
+            #f8f1eb 100%
+        );
+
+    pointer-events: none;
+}
+
+
+.soft-page-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+.venue-photo {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+/* =========================
+   CLASSIC ORNAMENTAL FRAME
+   PAGE 3 & PAGE 4
+========================= */
+
+.rsvp-section,
+.venue-section {
+    position: relative;
+    overflow: hidden;
+}
+
+
+.rsvp-section::before,
+.venue-section::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        url("wedding_ornamental_frame.png");
+
+    background-size: 100% 100%;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    opacity: 0.85;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+.rsvp-section .page-content,
+.venue-section .page-content {
+    position: relative;
+
+    z-index: 1;
+}
+.rsvp-section,
+.venue-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.rsvp-section::before,
+.venue-section::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: url("wedding_ornamental_frame_transparent.png");
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    opacity: 0.85;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.rsvp-section .page-content,
+.venue-section .page-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   CLASSIC ORNAMENTAL FRAME
+   PAGE 3 + PAGE 4
+========================= */
+
+.rsvp-section,
+.venue-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.rsvp-section::before,
+.venue-section::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: url("wedding_ornamental_frame_transparent.png");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    opacity: 0.9;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.rsvp-section .page-content,
+.venue-section .page-content {
+    position: relative;
+
+    z-index: 1;
+}
+/* =================================
+   CLASSIC GOLD FRAME
+   PAGE 3 + PAGE 4 ONLY
+================================= */
+
+.rsvp-section,
+.venue-section {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* الإطار الأساسي */
+
+.rsvp-section::before,
+.venue-section::before {
+    content: "";
+
+    position: absolute;
+
+    top: 22px;
+    bottom: 22px;
+    left: 28px;
+    right: 28px;
+
+    border: 1px solid rgba(180, 145, 70, 0.65);
+
+    box-shadow:
+        inset 0 0 0 5px rgba(255, 255, 255, 0.35),
+        inset 0 0 0 6px rgba(180, 145, 70, 0.25);
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* الزخارف في الأربع زوايا */
+
+.rsvp-section::after,
+.venue-section::after {
+    content: "❧                         ❧\A\A❧                         ❧";
+
+    white-space: pre;
+
+    position: absolute;
+
+    top: 18px;
+    left: 35px;
+
+    right: 35px;
+    bottom: 18px;
+
+    display: flex;
+
+    align-items: space-between;
+    justify-content: space-between;
+
+    color: rgba(180, 145, 70, 0.75);
+
+    font-family: Georgia, serif;
+
+    font-size: 27px;
+
+    line-height: 1;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* نخلي محتوى الصفحتين فوق الإطار */
+
+.rsvp-section .page-content,
+.venue-section .page-content {
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* لمسة كلاسيكية للموبايل */
+
+@media (max-width: 600px) {
+
+    .rsvp-section::before,
+    .venue-section::before {
+        top: 18px;
+        bottom: 18px;
+        left: 18px;
+        right: 18px;
+    }
+
+    .rsvp-section::after,
+    .venue-section::after {
+        top: 15px;
+        left: 22px;
+        right: 22px;
+        bottom: 15px;
+
+        font-size: 22px;
+    }
+
+}
+/* ==========================================
+   VICTORIAN LUXURY FRAME
+   PAGE 1 + PAGE 2 + PAGE 3
+========================================== */
+.welcome,
+.invitation,
+.rsvp-section,
+.venue-section {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   OUTER + INNER GOLD FRAME
+========================================== */
+
+.welcome::before,
+.invitation::before,
+.rsvp-section::before,
+.venue-section::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 22px;
+    right: 22px;
+    bottom: 22px;
+    left: 22px;
+
+    border: 1px solid rgba(169, 132, 58, 0.62);
+
+    box-shadow:
+        inset 0 0 0 5px rgba(255, 255, 255, 0.55),
+        inset 0 0 0 6px rgba(169, 132, 58, 0.28),
+        0 0 0 1px rgba(169, 132, 58, 0.15);
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* ==========================================
+   VICTORIAN CORNER ORNAMENTS
+========================================== */
+
+.welcome::after,
+.invitation::after,
+.rsvp-section::after,
+.venue-section::after {
+
+    content: "❦";
+
+    position: absolute;
+
+    top: 15px;
+    left: 16px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(169, 132, 58, 0.82);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 30px;
+
+    line-height: 1;
+
+    pointer-events: none;
+
+    z-index: 2;
+
+    text-shadow:
+        0 1px 1px rgba(120, 85, 25, 0.18);
+
+    box-shadow:
+        0 0 0 -9999px transparent;
+}
+
+
+/* ==========================================
+   CORNER COPIES
+========================================== */
+
+.welcome::after,
+.invitation::after,
+.rsvp-section::after {
+
+    box-shadow:
+        0 0 0 transparent,
+        calc(100vw - 92px) 0 0 transparent,
+        0 calc(100vh - 92px) 0 transparent,
+        calc(100vw - 92px) calc(100vh - 92px) 0 transparent;
+}
+
+
+/* ==========================================
+   CONTENT ABOVE FRAME
+========================================== */
+
+.welcome-content,
+.invitation .page-content,
+.rsvp-section .page-content,
+.venue-section .page-content {
+    position: relative;
+    z-index: 3;
+}
+
+
+/* ==========================================
+   VICTORIAN DECORATIVE LINES
+========================================== */
+
+.welcome .heart,
+.invitation .decorative-heart,
+.rsvp-section .message-heart {
+
+    color: #a9853a;
+
+    text-shadow:
+        0 2px 5px rgba(130, 90, 25, 0.22);
+}
+
+
+/* ==========================================
+   LUXURY TITLES
+========================================== */
+
+.welcome-content h1,
+.invitation h2,
+.rsvp-section h2 {
+
+    text-shadow:
+        0 2px 5px rgba(91, 70, 54, 0.22);
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .welcome::before,
+    .invitation::before,
+    .rsvp-section::before
+    .venue-section::before {
+
+        top: 14px;
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+
+        border-width: 1px;
+
+        box-shadow:
+            inset 0 0 0 4px rgba(255, 255, 255, 0.5),
+            inset 0 0 0 5px rgba(169, 132, 58, 0.25);
+    }
+
+
+    .welcome::after,
+    .invitation::after,
+    .rsvp-section::after,
+    .venue-section::after {
+
+        top: 9px;
+        left: 10px;
+
+        font-size: 23px;
+    }
+
+}
